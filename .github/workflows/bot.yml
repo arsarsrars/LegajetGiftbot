@@ -18,7 +18,5 @@ uses: actions/checkout@v4
   - name: Install libraries
     run: pip install python-telegram-bot
 
-  - name: Start bot
-    env:
-      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-    run: python bot.py
+  - name: Check Python code
+    run: python -m py_compile bot.py
