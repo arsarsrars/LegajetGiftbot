@@ -4,11 +4,12 @@ on:
 workflow_dispatch:
 
 jobs:
-run:
+build:
 runs-on: ubuntu-latest
+
 steps:
-- name: Download code
-uses: actions/checkout@v4
+  - name: Download code
+    uses: actions/checkout@v4
 
   - name: Setup Python
     uses: actions/setup-python@v5
@@ -18,5 +19,7 @@ uses: actions/checkout@v4
   - name: Install libraries
     run: pip install python-telegram-bot
 
-  - name: Check Python code
-    run: python -m py_compile bot.py
+  - name: Start bot
+    env:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+    run: python bot.py
